@@ -9,22 +9,94 @@
     {
       "name": "drupal11-kit-lite",
       "source": "./plugins/drupal11-kit-lite",
-      "description": "Free Drupal 11 starter for Claude Code: an init skill, a module scaffold skill, a reviewer subagent and a guard hook."
+      "description": "Free Drupal 11 starter for Claude Code: an init skill, a module scaffold skill, a reviewer subagent and a guard hook.",
+      "relevance": {
+        "topic": "Drupal 11",
+        "signals": {
+          "cli": [
+            "drush"
+          ],
+          "filesRead": [
+            "**/*.info.yml",
+            "**/*.module"
+          ],
+          "manifestDeps": [
+            {
+              "file": "composer\\.json$",
+              "pattern": "\"drupal/core"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "nextjs-supabase-kit-lite",
       "source": "./plugins/nextjs-supabase-kit-lite",
-      "description": "Free Next.js + Supabase starter for Claude Code: an init skill, an RLS policy skill, a reviewer subagent and a guard hook."
+      "description": "Free Next.js + Supabase starter for Claude Code: an init skill, an RLS policy skill, a reviewer subagent and a guard hook.",
+      "relevance": {
+        "topic": "Next.js and Supabase",
+        "signals": {
+          "cli": [
+            "supabase"
+          ],
+          "filesRead": [
+            "**/supabase/migrations/*.sql"
+          ],
+          "manifestDeps": [
+            {
+              "file": "[/\\\\]package\\.json$",
+              "pattern": "\"@supabase/(ssr|supabase-js)\"\\s*:"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "rails-kit-lite",
       "source": "./plugins/rails-kit-lite",
-      "description": "Free Rails starter for Claude Code: an init skill, a migration skill, a reviewer subagent and a guard hook."
+      "description": "Free Rails starter for Claude Code: an init skill, a migration skill, a reviewer subagent and a guard hook.",
+      "relevance": {
+        "topic": "Ruby on Rails",
+        "signals": {
+          "cli": [
+            "rails",
+            "bin/rails"
+          ],
+          "filesRead": [
+            "**/db/schema.rb",
+            "**/config/routes.rb"
+          ],
+          "manifestDeps": [
+            {
+              "file": "[/\\\\]Gemfile$",
+              "pattern": "gem ['\"]rails['\"]"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "django-kit-lite",
       "source": "./plugins/django-kit-lite",
-      "description": "Free Django starter for Claude Code: an init skill, a migration skill, a reviewer subagent and a guard hook."
+      "description": "Free Django starter for Claude Code: an init skill, a migration skill, a reviewer subagent and a guard hook.",
+      "relevance": {
+        "topic": "Django",
+        "signals": {
+          "cli": [
+            "django-admin"
+          ],
+          "filesRead": [
+            "**/manage.py",
+            "**/settings.py"
+          ],
+          "manifestDeps": [
+            {
+              "file": "requirements[^/\\\\]*\\.txt$|pyproject\\.toml$",
+              "pattern": "[Dd]jango"
+            }
+          ]
+        }
+      }
     }
   ]
 }
