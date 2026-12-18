@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A CLAUDE.md for Next.js + Supabase projects that matches your repo</title><meta name="description" content="Write a CLAUDE.md for a Next.js and Supabase monorepo by reading the repo first: package manager, proxy.ts, Supabase location, generated types, and a Never section."><link rel="stylesheet" href="../style.css"></head><body><p><a href="../index.html">← Stackproof</a></p><h1>A CLAUDE.md for Next.js + Supabase projects that matches your repo</h1>
+<p>A generic CLAUDE.md for a Next.js and Supabase app says <code>npm run dev</code> and <code>npx supabase db push</code>. In a monorepo with pnpm, a <code>proxy.ts</code> file and generated types in two places, both lines are wrong, and the second one touches a remote database. This guide reads the repository first, using the public MakerKit <code>next-supabase-saas-kit-turbo-lite</code> checkout at commit <code>9ff430d</code> as the example.</p>
+<h2>Step 1: package manager and layout</h2>
+<pre>grep -n packageManager package.json
+ls apps
+grep -n "next:" pnpm-workspace.yaml</pre>
+<p>The root <code>package.json</code> pins <code>pnpm@11.18.0</code>, <code>apps/</code> holds <code>web</code> and <code>e2e</code>, and the workspace catalog sets Next.js to <code>16.4.0</code>. So commands start with <code>pnpm</code>, and the app lives in <code>apps/web</code>.</p>
+<h2>Step 2: find the request hook file</h2>
+<pre>find . \( -name proxy.ts -o -name middleware.ts \) -not -path '*/node_modules/*'</pre>
+<p>This repo has <code>apps/web/proxy.ts</code> and no <code>middleware.ts</code>. Next.js 16 renamed the file convention from middleware to proxy (<a href="https://nextjs.org/docs/app/api-reference/file-conventions/proxy">docs</a>), so tell the agent to look for <code>proxy.ts</code> when it edits auth redirects.</p>
+<h2>Step 3: find where Supabase lives</h2>
+<pre>find . -name config.toml -path '*supabase*' -not -path '*/node_modules/*'
+ls apps/web/supabase/migrations
+grep -n '"supabase:' apps/web/package.json</pre>
+<p>The Supabase project is under <code>apps/web/supabase</code>, not at the repo root, so a bare <code>supabase</code> command run from the root will not find it. The app's scripts wrap the CLI: <code>supabase:start</code>, <code>supabase:reset</code>, <code>supabase:test</code> (runs <code>supabase db test</code>), <code>supabase:db:lint</code> and <code>supabase:typegen</code>. Use them from the root as <code>pnpm --filter web supabase:typegen</code>.</p>
+<h2>Step 4: the generated types, in two places</h2>
+<pre>find . -name database.types.ts -not -path '*/node_modules/*'</pre>
+<p>There are two: <code>packages/supabase/src/database.types.ts</code> and <code>apps/web/lib/database.types.ts</code>. The <code>supabase:typegen</code> script writes both from the local database with <code>supabase gen types typescript --local</code>. Put both paths under "never edit by hand" and name the script that regenerates them.</p>
+<h2>Step 5: the checks</h2>
+<pre>grep -n '"typecheck\|"test\|"lint\|"format' package.json apps/web/package.json</pre>
+<p>The root runs <code>oxlint</code> for lint and <code>oxfmt</code> for formatting, <code>turbo typecheck</code> for types and <code>turbo test</code> for tests; <code>apps/web</code> typechecks with <code>tsc --noEmit</code>. A CLAUDE.md that says "run eslint and prettier" would send the agent to tools this repo does not use.</p>
+<h2>Step 6: existing agent files</h2>
+<pre>ls CLAUDE.md AGENTS.md apps/*/CLAUDE.md apps/*/AGENTS.md</pre>
+<p>This repo already has <code>apps/web/CLAUDE.md</code> and <code>apps/web/AGENTS.md</code>. Read them and add to them; do not overwrite rules the project already wrote.</p>
+<h2>Step 7: write the file, with a Never section</h2>
+<pre># Project
+pnpm monorepo (pnpm 11), Next.js 16 App Router in apps/web, Supabase project in apps/web/supabase.
+
+## Commands
+- Typecheck: pnpm typecheck
+- Lint / format: pnpm lint, pnpm format
+- Tests: pnpm test
+- Local database: pnpm --filter web supabase:start, supabase:reset, supabase:test
+- Regenerate types after a schema change: pnpm --filter web supabase:typegen
+
+## Conventions
+- Request hook is apps/web/proxy.ts (Next.js 16), not middleware.ts.
+- Schema changes go in a new file under apps/web/supabase/migrations.
+
+## Never
+- Edit a committed file in apps/web/supabase/migrations; add a new one.
+- Hand-edit packages/supabase/src/database.types.ts or apps/web/lib/database.types.ts.
+- Run supabase db push, supabase db reset --linked or vercel --prod.
+- Print the service-role key or put a secret in a NEXT_PUBLIC_ variable.</pre>
+<p>Every command above came from a file in the repository. Anything you cannot trace to a file, leave out: an invented command is worse than a missing one.</p>
+<h2>Make the Never list enforceable</h2>
+<p>A written rule is a request. A <code>PreToolUse</code> hook can refuse the edit or command before it runs; see <a href="claude-code-hook-block-dangerous-commands.html">the guard hook guide</a> and the <a href="supabase-rls-checklist-for-agent-created-tables.html">RLS checklist for agent-created tables</a>.</p>
+<p><a href="../kits/nextjs-supabase.html">The Next.js + Supabase kit</a> (its <code>init</code> skill does these steps for you; <a href="../kits/nextjs-supabase-verification.html">verification report</a>) · <a href="https://github.com/beingRealFrank/stackproof">Free lite kit</a></p></body></html>
