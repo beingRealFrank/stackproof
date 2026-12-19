@@ -34,6 +34,11 @@ Full kits: https://beingrealfrank.github.io/stackproof/
 | Ruby on Rails | lobsters | 28bc8d6 | 6/6 | 0.92 | 0.78 |
 | Django | healthchecks | cb5c976 | 6/6 | 1.00 | 0.74 |
 
+## Guides and full reports
+
+- Per-kit verification reports: [Drupal 11](https://beingrealfrank.github.io/stackproof/kits/drupal11-verification.html), [Next.js + Supabase](https://beingrealfrank.github.io/stackproof/kits/nextjs-supabase-verification.html), [Ruby on Rails](https://beingrealfrank.github.io/stackproof/kits/rails-verification.html), [Django](https://beingrealfrank.github.io/stackproof/kits/django-verification.html)
+- Guides: [CLAUDE.md for Rails](https://beingrealfrank.github.io/stackproof/guides/claude-md-for-rails.html), [CLAUDE.md for Django](https://beingrealfrank.github.io/stackproof/guides/claude-md-for-django.html), [CLAUDE.md for Drupal 11](https://beingrealfrank.github.io/stackproof/guides/claude-md-for-drupal-11.html), [CLAUDE.md for Next.js + Supabase](https://beingrealfrank.github.io/stackproof/guides/claude-md-for-nextjs-supabase.html), [Stop edits to schema.rb](https://beingrealfrank.github.io/stackproof/guides/stop-claude-code-editing-db-schema-rb.html), [Supabase RLS checklist](https://beingrealfrank.github.io/stackproof/guides/supabase-rls-checklist-for-agent-created-tables.html), [Guard hook for dangerous commands](https://beingrealfrank.github.io/stackproof/guides/claude-code-hook-block-dangerous-commands.html)
+
 ## Contributing
 
 Issues are welcome.
