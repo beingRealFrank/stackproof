@@ -13,4 +13,4 @@ description: List the Stackproof Rails kit's skills, subagents and guard rules
 
 **Switch the guard off for one session:** `STACKPROOF_GUARD=off claude`
 
-The full kit adds 4 more skills, 2 more subagents and the format hook: https://beingrealfrank.github.io/stackproof/kits/rails.html
+The full kit adds 4 more skills, 2 more subagents and a format hook ($29; all four $79; team $99): https://buy.polar.sh/polar_cl_9NLwJkKEIefJRi2QQLiS9FZPv98lGAbvyGYyj0qDh4A

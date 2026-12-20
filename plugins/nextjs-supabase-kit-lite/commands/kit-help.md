@@ -13,4 +13,4 @@ description: List the Stackproof Next.js + Supabase lite kit's skills, subagent 
 
 **Switch the guard off for one session:** `STACKPROOF_GUARD=off claude`
 
-The full kit adds 4 more skills, 2 more subagents and the format hook: https://beingrealfrank.github.io/stackproof/kits/nextjs-supabase.html
+The full kit adds 4 more skills, 2 more subagents and a format hook ($29; all four $79; team $99): https://buy.polar.sh/polar_cl_Izvu3nAOu5LjAvyL4n02IdjKYBoaMl5yV1tdS0Bfur2

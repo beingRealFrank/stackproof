@@ -13,4 +13,4 @@ description: List the Stackproof Drupal 11 lite kit's skills, subagent and guard
 
 **Switch the guard off for one session:** `STACKPROOF_GUARD=off claude`
 
-The full kit adds 4 more skills, 2 more subagents and the format hook: https://beingrealfrank.github.io/stackproof/kits/drupal11.html
+The full kit adds 4 more skills, 2 more subagents and a format hook ($29; all four $79; team $99): https://buy.polar.sh/polar_cl_zIpKoheojZxhpUNeNFx6Gwb34nVcouH1bA6OS1BlbDm
